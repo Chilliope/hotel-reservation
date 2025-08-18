@@ -18,9 +18,9 @@ void showRoom(int rooms, int cols, const vector<string>& booked) {
         }
 
         if (booked[i] != "") {
-            cout << "| " << setw(width - 2) << left << "X"; // booked
+            cout << "| " << setw(width - 4) << left << i << "(B)"; // booked
         } else {
-            cout << "| " << setw(width - 2) << left << i; // kamar tersedia
+            cout << "| " << setw(width - 4) << left << i << "(A)"; // kamar tersedia
         }
 
         // akhir baris
@@ -32,6 +32,32 @@ void showRoom(int rooms, int cols, const vector<string>& booked) {
             }
             cout << "+\n";
         }
+    }
+}
+
+void bookRoom(vector<string>& booked) {
+    int room;
+    string name;
+    cout << "Enter room number(1-9): ";
+
+    while (true) {
+        cin >> room;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Invalid input, please try again." << endl;
+        } else {
+            break;
+        }
+    }
+
+    if (booked[room] != "") {
+        cout << "Room " << room << " is already booked." << endl;
+    } else {
+        cout << "Enter Name: ";
+        cin >> name;
+        booked[room] = name;
+        cout << "Room " << room << " is booked by " << name << endl;
     }
 }
 
@@ -55,29 +81,11 @@ int main() {
         if (option == 1) {
             showRoom(rooms, cols, booked);
         } else if (option == 2) {
-            int room;
-            string name;
-            cout << "Enter room number(1-9): ";
-
-            while (true) {
-                cin >> room;
-                if (cin.fail()) {
-                    cin.clear();
-                    cin.ignore(1000, '\n');
-                    cout << "Invalid input, please try again." << endl;
-                } else {
-                    break;
-                }
-            }
-
-            if (booked[room] != "") {
-                cout << "Room " << room << " is already booked." << endl;
-            } else {
-                cout << "Enter Name: ";
-                cin >> name;
-                booked[room] = name;
-                cout << "Room " << room << " is booked by " << name << endl;
-            }
+            bookRoom(booked);
+        } else if (option == 3) {
+            cout << "Thanks for using Hotel Reservation!" << endl;
+        } else {
+            cout << "Invalid option, please try again." << endl;
         }
     } while (option != 3);
 
