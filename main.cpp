@@ -35,6 +35,29 @@ void showRoom(int rooms, int cols, const vector<string>& booked) {
     }
 }
 
+void cancelRoom(vector<string>& booked) {
+    int room;
+    cout << "Enter room number: ";
+
+    while (true) {
+        cin >> room;
+        if (cin.fail() || room < 1 || room >= booked.size()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Invalid room number. Try again.\n";
+        } else {
+            break;
+        }
+    }
+
+    if (booked[room] == "") {
+        cout << "Room " << room << " is not booked yet.\n";
+    } else {
+        cout << "Booking for room " << room << " by " << booked[room] << " has been cancelled.\n";
+        booked[room] = "";
+    }
+}
+
 void bookRoom(vector<string>& booked) {
     int room;
     string name;
@@ -74,7 +97,8 @@ int main() {
         cout << "==== Reservation Menu ====" << endl;
         cout << "1. Show Rooms" << endl;
         cout << "2. Booking" << endl;
-        cout << "3. Exit" << endl;
+        cout << "3. Cancel Room" << endl;
+        cout << "4. Exit" << endl;
         cout << "Enter your option: ";
         cin >> option;
 
@@ -83,11 +107,13 @@ int main() {
         } else if (option == 2) {
             bookRoom(booked);
         } else if (option == 3) {
+            cancelRoom(booked);
+        } else if (option == 4) {
             cout << "Thanks for using Hotel Reservation!" << endl;
         } else {
             cout << "Invalid option, please try again." << endl;
         }
-    } while (option != 3);
+    } while (option != 4);
 
     return 0;
 }
